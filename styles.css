@@ -1,0 +1,15 @@
+body{
+    margin: 0;
+    height: 100dvh;
+    background-image: url(./sprite/background.png);
+    background-size: contain;
+    background-position: 0px 0px;
+    animation: bg 10s;
+}
+
+
+@keyframes bg {
+    100%{
+        background-position: 0px 919px;
+    }
+}

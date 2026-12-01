@@ -1,0 +1,20 @@
+function Observer(){
+    this.subscribers = [];
+
+    this.subscribe = function(callback){
+        this.subscribers.push(callback);
+    };
+
+    this.unsubscribe = function(subscribers){
+        this.subscribers = this.subscribers.filter(function(obs){
+            return obs !== subscribers;
+        });
+    };
+
+    this.broadcast = function(data){
+        this.subscribers.forEach(function(callback) {
+            callback(data);
+        });
+    };
+    
+}
