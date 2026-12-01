@@ -1,15 +1,59 @@
 body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30dvh;
     margin: 0;
     height: 100dvh;
     background-image: url(./sprite/background.png);
     background-size: contain;
-    background-position: 0px 0px;
-    animation: bg 10s;
+    background-position: top center;
 }
 
+b{
+    font-family: "Pixel Font";
+    font-size: 4rem;
+    margin: 0;
+    color: rgb(255, 255, 2);
+    text-shadow: 2px 3px 1px orange;
+}
 
-@keyframes bg {
+#start_btn{
+    height: 75px;
+    width: 300px;
+    font-family: "Pixel Font";
+    font-size: 2rem;
+    background-image: url(./sprite/btn.png);
+    image-rendering: pixelated;
+    background-repeat: no-repeat;
+    background-size: contain;
+    text-align: center;
+    align-content: center;
+    cursor: pointer;
+}
+
+@font-face {
+    font-family: "Pixel Font";
+    src: url(./font/Pixelosopher\ Bold.ttf);
+}
+
+@keyframes disapear {
+    0%{
+        opacity: 1;
+    }
     100%{
-        background-position: 0px 919px;
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+@keyframes move_lower{
+    100%{
+        top: calc(70% - 75px);
+    }
+}
+@keyframes background_move {
+    100%{
+        background-position-y: 100dvh;
     }
 }

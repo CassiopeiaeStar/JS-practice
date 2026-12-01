@@ -60,3 +60,14 @@ let player = {
 }
 
 player.setAnimation("idle");
+
+function levelChange(){
+    player.setAnimation("walk");
+    document.querySelector(".player").classList.add("active");
+    
+    let timer = setInterval(function stop(){
+        player.setAnimation("idle");
+        clearInterval(timer)
+    }, 5000);
+}
+startObserver.subscribe(levelChange);

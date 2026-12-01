@@ -19,12 +19,18 @@
             image-rendering: pixelated;
             background-position: -130px -130px;
             position: fixed;
-            top: calc(75% - 75px);
-            left: calc(45% - 75px);
+            top: calc(50% - 75px);
+            left: calc(50% - 75px);
+        }
+        .active{
+            animation: move_lower 8s forwards;
         }
     </style>
 </head>
 <body>
     <div class="player"></div>
+
+    <b id="start_logo">Orc slayer</b>
+    <div id="start_btn">Start</div>
 </body>
 </html>
