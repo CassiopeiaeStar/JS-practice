@@ -68,9 +68,10 @@ function levelChange(){
         document.querySelector(".player").classList.add("active");
     }
     
-    let timer = setInterval(function stop(){
+    setTimeout(function(){
         player.setAnimation("idle");
-        clearInterval(timer)
     }, levelChangeTimer);
 }
+
 startObserver.subscribe(levelChange);
+attackObserver.subscribe(function(){player.setAnimation("attack")});

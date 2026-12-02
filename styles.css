@@ -3,7 +3,7 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 30dvh;
+    gap: 20dvh;
     margin: 0;
     height: 100dvh;
     background-image: url(./sprite/background.png);
@@ -19,6 +19,17 @@ b{
     text-shadow: 2px 3px 1px orange;
 }
 
+#start_text{
+    display: flex;
+    font-family: "Pixel Font";
+    font-size: 1.1rem;
+    margin: 0;
+    color: rgb(255, 255, 2);
+    text-shadow: 1px 2px 1px orange;
+    text-align: center;
+    transform-origin: center;
+    transform: translateX(60%) translateY(-20%) rotate(25deg);
+}
 #start_btn{
     height: 75px;
     width: 300px;

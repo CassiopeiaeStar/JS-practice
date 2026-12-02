@@ -18,3 +18,6 @@ function Observer(){
     };
     
 }
+
+let startObserver = new Observer();
+let attackObserver = new Observer();

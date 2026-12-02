@@ -30,6 +30,7 @@ let targetAnimations = {
 }
 
 let targets = [];
+let timerAttack;
 function Target(x, y) {
     this.element = document.createElement('div');
     this.element.classList.add("target", "entity");
@@ -41,19 +42,20 @@ function Target(x, y) {
     this.hp = 100;
 
     this.takeDamage = function () {
-        this.hp -= 2;
-        this.setAnimation("hit");
+        attackObserver.broadcast(this);
 
         if (this.hp <= 0) {
-            return false;
+            this.element.onclick = null;
+            this.setAnimation("death");
+            killTarget();
         }
         else {
-            return true;
+            this.setAnimation("hit");
         }
     }
-    this.element.addEventListener("click", () => {
+    this.element.onclick = () => {
         this.takeDamage();
-    });
+    };
 
     this.remove = function () {
         this.element.remove();
@@ -68,9 +70,12 @@ function Target(x, y) {
         let animation = targetAnimations[this.currentAnimation];
 
         if (this.currentAnimation !== name) {
-            if (!animation.interrupt && this.currentFrame < animation.frames){
+            if (!animation.interrupt && this.currentFrame < animation.frames) {
                 return;
-            }      
+            }
+            else if(this.currentAnimation === "death" && this.currentFrame > animation.frames){
+                return;
+            }
 
             this.currentAnimation = name;
             this.currentFrame = 0;
@@ -87,8 +92,12 @@ function Target(x, y) {
             if (animation.loop) {
                 this.currentFrame = 0;
             }
-            else {
+            else if (this.hp > 0) {
                 this.setAnimation("idle");
+            }
+            else{
+                clearInterval(this.timer);
+                return;
             }
         }
 
@@ -97,13 +106,42 @@ function Target(x, y) {
     }
 }
 
-function addTarget(count) {
-    for (let i = 0; i < count; i += 1) {
-        let x = i % 2 === 0 ? -100 + (Math.random() * 101 - 100) : 100 + Math.random() * 101;
-        let y = 100 + (i * 80);
 
-        let target = new Target(x, y);
-        targets.push(target);
+function addTarget(count) {
+    setTimeout(function () {
+        for (let i = 0; i < count; i += 1) {
+            let x = i % 2 === 0 ? -100 + (Math.random() * 101 - 100) : 100 + Math.random() * 101;
+            let y = 100 + (i * 80);
+
+            let target = new Target(x, y);
+            targets.push(target);
+        }
+        timerAttack = setInterval(attackPlayer, 3000);
+    }, levelChangeTimer);
+}
+function attackPlayer(){
+    player.setAnimation('hit');
+    player.hp -= targets.length;
+    console.log(player.hp);
+
+    for(let i = 0; i < targets.length; i += 1){
+        targets[i].setAnimation("attack");
     }
 }
+function killTarget() {
+    let countAlive = 0;
+    for (let i = 0; i < targets.length; i += 1) {
+        if(targets[i].hp > 0){
+            countAlive += 1;
+        }
+    }
+    console.log(countAlive);
+    if(countAlive === 0){
+        console.log("win!!!");
+        clearInterval(timerAttack);
+    }
+}
+
+startObserver.subscribe(addTarget);
+
 
