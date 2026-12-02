@@ -37,7 +37,13 @@ function Target(x, y) {
     this.element.style.left = `calc(50% - ${x}px)`;
     this.element.style.top = `${y}px`;
 
+    this.health_bar = document.createElement('div');
+    this.health_bar.classList.add("health_bar", "target_health");
+    this.health_bar.style.left = `calc(50% - ${x}px)`;
+    this.health_bar.style.top = `calc(${y}px + 130px)`;
+
     document.body.append(this.element);
+    document.body.append(this.health_bar);
 
     this.hp = 100;
 
@@ -45,6 +51,7 @@ function Target(x, y) {
         attackObserver.broadcast(this);
 
         if (this.hp <= 0) {
+            this.hp = 0;
             this.element.onclick = null;
             this.setAnimation("death");
             killTarget();
@@ -52,6 +59,8 @@ function Target(x, y) {
         else {
             this.setAnimation("hit");
         }
+
+        this.health_bar.style.width = `${this.hp * 135 / 100}px`;
     }
     this.element.onclick = () => {
         this.takeDamage();
@@ -62,7 +71,7 @@ function Target(x, y) {
     }
 
     //animations
-    this.currentAnimation = "idle";
+    this.currentAnimation = "attack";
     this.currentFrame = 0;
     this.timer = 0;
 
@@ -73,7 +82,7 @@ function Target(x, y) {
             if (!animation.interrupt && this.currentFrame < animation.frames) {
                 return;
             }
-            else if(this.currentAnimation === "death" && this.currentFrame > animation.frames){
+            else if (this.currentAnimation === "death" && this.currentFrame > animation.frames) {
                 return;
             }
 
@@ -95,7 +104,7 @@ function Target(x, y) {
             else if (this.hp > 0) {
                 this.setAnimation("idle");
             }
-            else{
+            else {
                 clearInterval(this.timer);
                 return;
             }
@@ -114,29 +123,28 @@ function addTarget(count) {
             let y = 100 + (i * 80);
 
             let target = new Target(x, y);
+            target.setAnimation("idle");
             targets.push(target);
         }
         timerAttack = setInterval(attackPlayer, 3000);
     }, levelChangeTimer);
 }
-function attackPlayer(){
-    player.setAnimation('hit');
-    player.hp -= targets.length;
-    console.log(player.hp);
+function attackPlayer() {
+    targetsAttackObserver.broadcast(targets.length);
 
-    for(let i = 0; i < targets.length; i += 1){
+    for (let i = 0; i < targets.length; i += 1) {
         targets[i].setAnimation("attack");
     }
 }
 function killTarget() {
     let countAlive = 0;
     for (let i = 0; i < targets.length; i += 1) {
-        if(targets[i].hp > 0){
+        if (targets[i].hp > 0) {
             countAlive += 1;
         }
     }
     console.log(countAlive);
-    if(countAlive === 0){
+    if (countAlive === 0) {
         console.log("win!!!");
         clearInterval(timerAttack);
     }

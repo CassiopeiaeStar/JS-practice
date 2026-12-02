@@ -43,6 +43,29 @@ b{
     align-content: center;
     cursor: pointer;
 }
+.health_bar{
+    position: absolute;
+    background-color: red;
+    width: 135px;
+    height: 15px;
+}
+.health_bar::before{
+    content: "";
+    background-size: contain;
+    image-rendering: pixelated;
+    position: absolute;
+    top: -3px;
+    left: -6px;
+    width: 150px;
+}
+.player_health::before{
+    background-image: url(./sprite/player_heath_bar.png);
+    height: 28px;
+}
+.target_health::before{
+    background-image: url(./sprite/target_health_bar.png);
+    height: 24px;
+}
 
 @font-face {
     font-family: "Pixel Font";

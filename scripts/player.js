@@ -1,50 +1,74 @@
-let player = {
-    element: document.querySelector(".player"),
-    hp: 100,
-    maxHp: 100,
+"use strict";
 
-    //animations
-    currentAnimation: "",
-    currentFrame: 0,
-    timer: 0,
-    animations: {
+let playerAnimations = {
         idle: {
             frames: 5,
             y: 0,
             speed: 300,
-            loop: true
+            loop: true,
+            interrupt: true
         },
         walk: {
             frames: 7,
             y: 1,
             speed: 90,
-            loop: true
+            loop: true,
+            interrupt: true
         },
         attack: {
             frames: 5,
             y: 2,
             speed: 100,
-            loop: false
+            loop: false,
+            interrupt: true
         },
         hit: {
             frames: 3,
             y: 5,
             speed: 50,
-            loop: false
+            loop: false,
+            interrupt: false
+        },
+        death: {
+            frames: 3,
+            y: 6,
+            speed: 50,
+            loop: false,
+            interrupt: false
         }
-    },
+    }
+
+let player = {
+    element: document.querySelector(".player"),
+    health_bar: document.createElement('div'),
+    hp: 100,
+    maxHp: 100,
+
+    //animations
+    currentAnimation: "attack",
+    currentFrame: 0,
+    timer: 0,
     setAnimation(name) {
+        let animation = playerAnimations[this.currentAnimation];
+
         if (this.currentAnimation !== name) {
+            if (!animation.interrupt && this.currentFrame < animation.frames) {
+                return;
+            }
+            else if (this.currentAnimation === "death" && this.currentFrame > animation.frames) {
+                return;
+            }
+
             this.currentAnimation = name;
             this.currentFrame = 0;
             clearInterval(this.timer);
             let p = this;
 
-            this.timer = setInterval(function(){p.updateAnimation()}, this.animations[this.currentAnimation].speed);
+            this.timer = setInterval(function () { p.updateAnimation() }, playerAnimations[this.currentAnimation].speed);
         }
     },
     updateAnimation() {
-        let animation = this.animations[this.currentAnimation];
+        let animation = playerAnimations[this.currentAnimation];
 
         if (this.currentFrame > animation.frames) {
             if (animation.loop) {
@@ -60,18 +84,36 @@ let player = {
     }
 }
 
+player.health_bar.classList.add("health_bar", "player_health");
+player.health_bar.style.left = `calc(50% - 75px)`;
+player.health_bar.style.top = `calc(70% + 65px)`;
 player.setAnimation("idle");
 
-function levelChange(){
+function levelChange() {
     player.setAnimation("walk");
-    if(!player.element.classList.contains("active")){
+    player.health_bar.remove();
+    if (!player.element.classList.contains("active")) {
         document.querySelector(".player").classList.add("active");
     }
-    
-    setTimeout(function(){
+
+    setTimeout(function () {
         player.setAnimation("idle");
+        document.body.append(player.health_bar);
     }, levelChangeTimer);
+}
+function takeDamage(damage) {
+    player.hp -= damage;
+
+    if (player.hp <= 0) {
+        player.hp = 0;
+        player.setAnimation('death');
+    }
+    else {
+        player.setAnimation('hit');
+    }
+    player.health_bar.style.width = `${player.hp * 135 / player.maxHp}px`;
 }
 
 startObserver.subscribe(levelChange);
-attackObserver.subscribe(function(){player.setAnimation("attack")});
+attackObserver.subscribe(function () { player.setAnimation("attack") });
+targetsAttackObserver.subscribe(takeDamage);

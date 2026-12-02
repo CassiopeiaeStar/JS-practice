@@ -21,3 +21,4 @@ function Observer(){
 
 let startObserver = new Observer();
 let attackObserver = new Observer();
+let targetsAttackObserver = new Observer();
