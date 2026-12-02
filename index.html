@@ -6,21 +6,28 @@
     <link rel="stylesheet" href="styles.css">
     <script defer src="./scripts/observer.js"></script>
     <script defer src="./scripts/main.js"></script>
-    <script defer src="./scripts/player.js"></script>
+   <script defer src="./scripts/player.js"></script> 
+    <script defer src="./scripts/target.js"></script>
     <title>test</title>
 
     <style>
-        .player{
+        .entity{
             width: 150px;
             height: 150px;
-            background-image: url(./sprite/Soldier.png);
             background-repeat: no-repeat;
-            background-size: 3600px 2800px;
             image-rendering: pixelated;
             background-position: -130px -130px;
             position: fixed;
+        }
+        .player{
+            background-image: url(./sprite/Soldier.png);
+            background-size: 3600px 2800px;
             top: calc(50% - 75px);
             left: calc(50% - 75px);
+        }
+        .target{
+            background-image: url(./sprite/Orc.png);
+            background-size: 3200px 2400px;
         }
         .active{
             animation: move_lower 8s forwards;
@@ -28,7 +35,7 @@
     </style>
 </head>
 <body>
-    <div class="player"></div>
+    <div class="player entity"></div>
 
     <b id="start_logo">Orc slayer</b>
     <div id="start_btn">Start</div>

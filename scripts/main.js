@@ -1,12 +1,17 @@
 let start_btn = document.getElementById("start_btn");
 let startObserver = new Observer();
+let started = false;
+const levelChangeTimer = 7000
 
-function start(){
-    start_btn.setAttribute("style", "animation: disapear 5s forwards");
-    document.getElementById("start_logo").setAttribute("style", "animation: disapear 5s forwards");
-    document.body.setAttribute("style", "animation: background_move 7s");
+function startLevel() {
+    if (!started) {
+        start_btn.setAttribute("style", "animation: disapear 5s forwards");
+        document.getElementById("start_logo").setAttribute("style", "animation: disapear 5s forwards");
 
-    startObserver.broadcast();
+        startObserver.broadcast();
+    }
+    document.body.setAttribute("style", `animation: background_move ${levelChangeTimer}ms linear`);
+    
 }
 
-start_btn.addEventListener("click", start);
+start_btn.addEventListener("click", startLevel);

@@ -24,11 +24,13 @@ let player = {
             frames: 5,
             y: 2,
             speed: 100,
+            loop: false
         },
         hit: {
             frames: 3,
             y: 5,
             speed: 50,
+            loop: false
         }
     },
     setAnimation(name) {
@@ -36,10 +38,9 @@ let player = {
             this.currentAnimation = name;
             this.currentFrame = 0;
             clearInterval(this.timer);
+            let p = this;
 
-            this.timer = setInterval(() => {
-                this.updateAnimation();
-            }, this.animations[this.currentAnimation].speed);
+            this.timer = setInterval(function(){p.updateAnimation()}, this.animations[this.currentAnimation].speed);
         }
     },
     updateAnimation() {
@@ -63,11 +64,13 @@ player.setAnimation("idle");
 
 function levelChange(){
     player.setAnimation("walk");
-    document.querySelector(".player").classList.add("active");
+    if(!player.element.classList.contains("active")){
+        document.querySelector(".player").classList.add("active");
+    }
     
     let timer = setInterval(function stop(){
         player.setAnimation("idle");
         clearInterval(timer)
-    }, 5000);
+    }, levelChangeTimer);
 }
 startObserver.subscribe(levelChange);
