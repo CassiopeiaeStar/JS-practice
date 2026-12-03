@@ -20,5 +20,10 @@ function Observer(){
 }
 
 let startObserver = new Observer();
+let marketLevelObserver = new Observer();
+
+let healObserver = new Observer();
 let attackObserver = new Observer();
 let targetsAttackObserver = new Observer();
+let levelEnd = new Observer();
+let buyStuffObserver = new Observer();

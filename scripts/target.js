@@ -68,6 +68,7 @@ function Target(x, y) {
 
     this.remove = function () {
         this.element.remove();
+        this.health_bar.remove();
     }
 
     //animations
@@ -78,11 +79,8 @@ function Target(x, y) {
     this.setAnimation = function (name) {
         let animation = targetAnimations[this.currentAnimation];
 
-        if (this.currentAnimation !== name) {
-            if (!animation.interrupt && this.currentFrame < animation.frames) {
-                return;
-            }
-            else if (this.currentAnimation === "death" && this.currentFrame > animation.frames) {
+        if (this.currentAnimation !== name && this.currentAnimation !== "death") {
+            if (!animation.interrupt && this.currentFrame < animation.frames && name !== "death") {
                 return;
             }
 
@@ -117,20 +115,27 @@ function Target(x, y) {
 
 
 function addTarget(count) {
-    setTimeout(function () {
-        for (let i = 0; i < count; i += 1) {
-            let x = i % 2 === 0 ? -100 + (Math.random() * 101 - 100) : 100 + Math.random() * 101;
-            let y = 100 + (i * 80);
+    while (targets.length !== 0) {
+        targets[targets.length - 1].remove();
+        targets.pop();
+    }
 
-            let target = new Target(x, y);
-            target.setAnimation("idle");
-            targets.push(target);
-        }
-        timerAttack = setInterval(attackPlayer, 3000);
-    }, levelChangeTimer);
+    if (count > 0) {
+        setTimeout(function () {
+            for (let i = 0; i < count; i += 1) {
+                let x = i % 2 === 0 ? -100 + (Math.random() * 101 - 100) : 100 + Math.random() * 101;
+                let y = 100 + (i * 80);
+
+                let target = new Target(x, y);
+                target.setAnimation("idle");
+                targets.push(target);
+            }
+            timerAttack = setInterval(attackPlayer, 3000);
+        }, levelChangeTimer);
+    }
 }
 function attackPlayer() {
-    targetsAttackObserver.broadcast(targets.length);
+    targetsAttackObserver.broadcast(targets.length * 2);
 
     for (let i = 0; i < targets.length; i += 1) {
         targets[i].setAnimation("attack");
@@ -143,10 +148,11 @@ function killTarget() {
             countAlive += 1;
         }
     }
-    console.log(countAlive);
+
     if (countAlive === 0) {
-        console.log("win!!!");
         clearInterval(timerAttack);
+
+        levelEnd.broadcast();
     }
 }
 

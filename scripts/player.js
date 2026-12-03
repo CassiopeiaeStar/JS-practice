@@ -44,6 +44,14 @@ let player = {
     hp: 100,
     maxHp: 100,
 
+    heal(){
+        this.hp += this.maxHp / 2;
+        if(this.hp > this.maxHp)
+            this.hp = this.maxHp;
+
+        player.health_bar.style.width = `${player.hp * 135 / player.maxHp}px`;
+    },
+
     //animations
     currentAnimation: "attack",
     currentFrame: 0,
@@ -51,11 +59,8 @@ let player = {
     setAnimation(name) {
         let animation = playerAnimations[this.currentAnimation];
 
-        if (this.currentAnimation !== name) {
+        if (this.currentAnimation !== name && this.currentAnimation !== "death") {
             if (!animation.interrupt && this.currentFrame < animation.frames) {
-                return;
-            }
-            else if (this.currentAnimation === "death" && this.currentFrame > animation.frames) {
                 return;
             }
 
@@ -114,6 +119,8 @@ function takeDamage(damage) {
     player.health_bar.style.width = `${player.hp * 135 / player.maxHp}px`;
 }
 
+healObserver.subscribe(function () {player.heal()});
 startObserver.subscribe(levelChange);
+marketLevelObserver.subscribe(levelChange);
 attackObserver.subscribe(function () { player.setAnimation("attack") });
 targetsAttackObserver.subscribe(takeDamage);
