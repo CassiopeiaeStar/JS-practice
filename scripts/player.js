@@ -1,42 +1,42 @@
 "use strict";
 
 let playerAnimations = {
-        idle: {
-            frames: 5,
-            y: 0,
-            speed: 300,
-            loop: true,
-            interrupt: true
-        },
-        walk: {
-            frames: 7,
-            y: 1,
-            speed: 90,
-            loop: true,
-            interrupt: true
-        },
-        attack: {
-            frames: 5,
-            y: 2,
-            speed: 100,
-            loop: false,
-            interrupt: true
-        },
-        hit: {
-            frames: 3,
-            y: 5,
-            speed: 50,
-            loop: false,
-            interrupt: false
-        },
-        death: {
-            frames: 3,
-            y: 6,
-            speed: 50,
-            loop: false,
-            interrupt: false
-        }
+    idle: {
+        frames: 5,
+        y: 0,
+        speed: 300,
+        loop: true,
+        interrupt: true
+    },
+    walk: {
+        frames: 7,
+        y: 1,
+        speed: 90,
+        loop: true,
+        interrupt: true
+    },
+    attack: {
+        frames: 5,
+        y: 2,
+        speed: 100,
+        loop: false,
+        interrupt: true
+    },
+    hit: {
+        frames: 3,
+        y: 5,
+        speed: 50,
+        loop: false,
+        interrupt: false
+    },
+    death: {
+        frames: 3,
+        y: 6,
+        speed: 50,
+        loop: false,
+        interrupt: false
     }
+}
 
 let player = {
     element: document.querySelector(".player"),
@@ -44,9 +44,9 @@ let player = {
     hp: 100,
     maxHp: 100,
 
-    heal(){
+    heal() {
         this.hp += this.maxHp / 2;
-        if(this.hp > this.maxHp)
+        if (this.hp > this.maxHp)
             this.hp = this.maxHp;
 
         player.health_bar.style.width = `${player.hp * 135 / player.maxHp}px`;
@@ -60,7 +60,7 @@ let player = {
         let animation = playerAnimations[this.currentAnimation];
 
         if (this.currentAnimation !== name && this.currentAnimation !== "death") {
-            if (!animation.interrupt && this.currentFrame < animation.frames) {
+            if (!animation.interrupt && this.currentFrame < animation.frames && name !== "death") {
                 return;
             }
 
@@ -79,8 +79,12 @@ let player = {
             if (animation.loop) {
                 this.currentFrame = 0;
             }
-            else {
+            else if (this.hp > 0){
                 this.setAnimation("idle");
+            }
+            else {
+                clearInterval(this.timer);
+                return;
             }
         }
 
@@ -98,7 +102,7 @@ function levelChange() {
     player.setAnimation("walk");
     player.health_bar.remove();
     if (!player.element.classList.contains("active")) {
-        document.querySelector(".player").classList.add("active");
+        player.element.classList.add("active");
     }
 
     setTimeout(function () {
@@ -107,19 +111,34 @@ function levelChange() {
     }, levelChangeTimer);
 }
 function takeDamage(damage) {
-    player.hp -= damage;
+    if (player.hp > 0) {
+        player.hp -= damage;
 
-    if (player.hp <= 0) {
-        player.hp = 0;
-        player.setAnimation('death');
+        if (player.hp <= 0) {
+            player.hp = 0;
+            player.setAnimation('death');
+            deathObserver.broadcast();
+        }
+        else {
+            player.setAnimation('hit');
+        }
+        player.health_bar.style.width = `${player.hp * 135 / player.maxHp}px`;
     }
-    else {
-        player.setAnimation('hit');
-    }
+}
+function reset() {
+    player.currentAnimation = "attack";
+    player.setAnimation("idle");
+    player.hp = 100;
+    player.maxHp = 100;
+    player.element.style.top = "calc(50% - 75px)";
+    player.element.style.left = "calc(50% - 75px)";
+    player.element.classList.remove("active");
+    player.health_bar.remove();
     player.health_bar.style.width = `${player.hp * 135 / player.maxHp}px`;
 }
 
-healObserver.subscribe(function () {player.heal()});
+endGameObserver.subscribe(reset);
+healObserver.subscribe(function () { player.heal() });
 startObserver.subscribe(levelChange);
 marketLevelObserver.subscribe(levelChange);
 attackObserver.subscribe(function () { player.setAnimation("attack") });

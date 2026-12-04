@@ -113,12 +113,14 @@ function Target(x, y) {
     }
 }
 
-
-function addTarget(count) {
+function clearTargets() {
     while (targets.length !== 0) {
         targets[targets.length - 1].remove();
         targets.pop();
     }
+}
+function addTarget(count) {
+    clearTargets();
 
     if (count > 0) {
         setTimeout(function () {
@@ -156,6 +158,8 @@ function killTarget() {
     }
 }
 
+deathObserver.subscribe(clearTargets());
 startObserver.subscribe(addTarget);
+endGameObserver.subscribe(clearTargets());
 
 

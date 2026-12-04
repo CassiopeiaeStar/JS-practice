@@ -1,9 +1,13 @@
 "use strict";
 
 let start_btn = document.getElementById("start_btn");
+let r = document.createElement("div");
+r.classList.add("holy_ram");
+
 let started = false;
 let levelEnded = false;
-let market = 0;
+let playerDeath = false;
+let level = 0;
 const levelChangeTimer = 7000;
 
 let dificult = 3;
@@ -12,30 +16,45 @@ let coins = 0;
 let health_potion = 1;
 
 function startLevel() {
+    debugger;
     if (!started) {
-        start_btn.setAttribute("style", "animation: disapear 5s forwards");
-        document.getElementById("start_logo").setAttribute("style", "animation: disapear 5s forwards");
-        document.getElementById("start_text").setAttribute("style", "animation: disapear 1s forwards");
+        start_btn.style.animation = "disapear 5s forwards";
+        document.getElementById("start_logo").style.animation = "disapear 5s forwards";
+        document.getElementById("start_text").style.animation = "disapear 1s forwards";
         document.getElementById("stats").style.visibility = "visible";
         document.body.addEventListener("keydown", KeyPressed);
         started = true;
     }
-    if (market === 3) {
-        debugger;
-        market = 0;
+    if (level % 4 === 0 && level !== 0) {
         levelEnded = true;
         startObserver.broadcast(0);
     }
-    else{
+    else if (level === 10) {
+        setTimeout(function () { document.body.append(r); }, levelChangeTimer);
+        r.addEventListener("click", function () {
+            if (coins >= 50) {
+                document.getElementById("start_logo").innerHTML = "You successfully bought some new RAM and returned home.";
+            }
+            else {
+                document.getElementById("start_logo").innerHTML = "Even after prices dropped, you still didn't have enough money, but then you were awarded a medal for destroying orcs, so you sold it.";
+            }
+            document.getElementById("start_logo").style.animation = "appear 5s forwards";
+            levelEnded = true;
+        })
+        startObserver.broadcast(-1);
+    }
+    else {
         startObserver.broadcast(dificult);
-        market += 1;
     }
 
+    level += 1;
     document.body.style.animation = `background_move ${levelChangeTimer}ms linear`;
     setTimeout(function () { document.body.style.animation = null }, levelChangeTimer);
+    console.log(level);
 }
-levelEnd.subscribe(function () { levelEnded = true; });
+levelEnd.subscribe(function () {levelEnded = true;});
 start_btn.addEventListener("click", startLevel);
+deathObserver.subscribe(function () { playerDeath = true; });
 
 function updateStats() {
     let stats = document.getElementById("stats");
@@ -46,11 +65,20 @@ function updateStats() {
 }
 
 function KeyPressed(event) {
+    debugger;
     switch (event.code) {
         case "KeyW":
-            if (levelEnded) {
+            if (levelEnded && level === 11) {
+                levelEnded = false;
+                endGame();
+            }
+            else if (levelEnded) {
                 levelEnded = false;
                 startLevel();
+            }
+            else if (playerDeath) {
+                playerDeath = false;
+                endGame();
             }
             break;
         case "KeyH":
@@ -79,6 +107,25 @@ function buyStuff(stuff) {
     updateStats();
 }
 buyStuffObserver.subscribe(buyStuff);
+
+function endGame() {
+    start_btn.style.animation = "appear 3s forwards";
+    document.getElementById("start_logo").style.animation = "appear 3s forwards";
+    document.getElementById("start_logo").textContent = "Orc Slayer";
+    document.getElementById("start_text").style.animation = "appear 3s forwards";
+    document.getElementById("stats").style.visibility = "hidden";
+    document.body.removeEventListener("keydown", KeyPressed);
+    started = false;
+
+    damage = 10;
+    coins = 0;
+    health_potion = 1;
+    level = 0;
+    updateStats();
+
+    endGameObserver.broadcast();
+    r.remove();
+}
 
 function attack(target) {
     target.hp -= damage;

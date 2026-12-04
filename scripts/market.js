@@ -6,7 +6,7 @@ function clickOnStuff(event){
     buyStuffObserver.broadcast(product.classList);
 }
 function setVisible(visibility){
-    if(!visibility){
+    if(visibility === 0){
         setTimeout(function () { marketElemet.style.visibility = "visible" }, levelChangeTimer);
     }
     else{
