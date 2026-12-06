@@ -64,6 +64,7 @@ function Target(x, y) {
     }
     this.element.onclick = () => {
         this.takeDamage();
+        attackSoundObserver.broadcast();
     };
 
     this.remove = function () {
@@ -142,6 +143,7 @@ function attackPlayer() {
     for (let i = 0; i < targets.length; i += 1) {
         targets[i].setAnimation("attack");
     }
+    attackSoundObserver.broadcast();
 }
 function killTarget() {
     let countAlive = 0;

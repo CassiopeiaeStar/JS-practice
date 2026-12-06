@@ -24,6 +24,7 @@ let marketLevelObserver = new Observer();
 let endGameObserver = new Observer();
 let deathObserver = new Observer();
 
+let attackSoundObserver = new Observer();
 let healObserver = new Observer();
 let attackObserver = new Observer();
 let targetsAttackObserver = new Observer();

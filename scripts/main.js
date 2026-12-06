@@ -1,8 +1,7 @@
 "use strict";
 
 let start_btn = document.getElementById("start_btn");
-let r = document.createElement("div");
-r.classList.add("holy_ram");
+let r = document.getElementById("r");
 
 let started = false;
 let levelEnded = false;
@@ -16,7 +15,6 @@ let coins = 0;
 let health_potion = 1;
 
 function startLevel() {
-    debugger;
     if (!started) {
         start_btn.style.animation = "disapear 5s forwards";
         document.getElementById("start_logo").style.animation = "disapear 5s forwards";
@@ -25,13 +23,13 @@ function startLevel() {
         document.body.addEventListener("keydown", KeyPressed);
         started = true;
     }
-    if (level % 4 === 0 && level !== 0) {
+    if (level % 3 === 0 && level !== 0) {
         levelEnded = true;
         startObserver.broadcast(0);
     }
-    else if (level === 10) {
-        setTimeout(function () { document.body.append(r); }, levelChangeTimer);
-        r.addEventListener("click", function () {
+    else if (level === 11) {
+        setTimeout(function () { r.style.visibility = "visible"; }, levelChangeTimer);
+        r.onclick = function () {
             if (coins >= 50) {
                 document.getElementById("start_logo").innerHTML = "You successfully bought some new RAM and returned home.";
             }
@@ -40,7 +38,7 @@ function startLevel() {
             }
             document.getElementById("start_logo").style.animation = "appear 5s forwards";
             levelEnded = true;
-        })
+        }
         startObserver.broadcast(-1);
     }
     else {
@@ -65,10 +63,9 @@ function updateStats() {
 }
 
 function KeyPressed(event) {
-    debugger;
     switch (event.code) {
         case "KeyW":
-            if (levelEnded && level === 11) {
+            if (levelEnded && level === 12) {
                 levelEnded = false;
                 endGame();
             }
@@ -111,7 +108,7 @@ buyStuffObserver.subscribe(buyStuff);
 function endGame() {
     start_btn.style.animation = "appear 3s forwards";
     document.getElementById("start_logo").style.animation = "appear 3s forwards";
-    document.getElementById("start_logo").textContent = "Orc Slayer";
+    document.getElementById("start_logo").textContent = "Orc slayer";
     document.getElementById("start_text").style.animation = "appear 3s forwards";
     document.getElementById("stats").style.visibility = "hidden";
     document.body.removeEventListener("keydown", KeyPressed);
@@ -124,7 +121,7 @@ function endGame() {
     updateStats();
 
     endGameObserver.broadcast();
-    r.remove();
+    r.style.visibility = "hidden";
 }
 
 function attack(target) {
