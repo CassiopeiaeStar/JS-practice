@@ -160,8 +160,8 @@ function killTarget() {
     }
 }
 
-deathObserver.subscribe(clearTargets());
+deathObserver.subscribe(clearTargets);
 startObserver.subscribe(addTarget);
-endGameObserver.subscribe(clearTargets());
+endGameObserver.subscribe(clearTargets);
 
 

@@ -6,7 +6,7 @@ let r = document.getElementById("r");
 let started = false;
 let levelEnded = false;
 let playerDeath = false;
-let level = 0;
+let level = 1;
 const levelChangeTimer = 7000;
 
 let dificult = 3;
@@ -15,6 +15,7 @@ let coins = 0;
 let health_potion = 1;
 
 function startLevel() {
+    console.log(level);
     if (!started) {
         start_btn.style.animation = "disapear 5s forwards";
         document.getElementById("start_logo").style.animation = "disapear 5s forwards";
@@ -23,11 +24,8 @@ function startLevel() {
         document.body.addEventListener("keydown", KeyPressed);
         started = true;
     }
-    if (level % 3 === 0 && level !== 0) {
-        levelEnded = true;
-        startObserver.broadcast(0);
-    }
-    else if (level === 11) {
+    
+    if (level === 8) {
         setTimeout(function () { r.style.visibility = "visible"; }, levelChangeTimer);
         r.onclick = function () {
             if (coins >= 50) {
@@ -41,6 +39,10 @@ function startLevel() {
         }
         startObserver.broadcast(-1);
     }
+    else if (level % 4 === 0) {
+        levelEnded = true;
+        startObserver.broadcast(0);
+    }
     else {
         startObserver.broadcast(dificult);
     }
@@ -48,7 +50,6 @@ function startLevel() {
     level += 1;
     document.body.style.animation = `background_move ${levelChangeTimer}ms linear`;
     setTimeout(function () { document.body.style.animation = null }, levelChangeTimer);
-    console.log(level);
 }
 levelEnd.subscribe(function () {levelEnded = true;});
 start_btn.addEventListener("click", startLevel);
@@ -65,7 +66,7 @@ function updateStats() {
 function KeyPressed(event) {
     switch (event.code) {
         case "KeyW":
-            if (levelEnded && level === 12) {
+            if (levelEnded && level === 9) {
                 levelEnded = false;
                 endGame();
             }
@@ -115,13 +116,12 @@ function endGame() {
     started = false;
 
     damage = 10;
-    coins = 0;
     health_potion = 1;
     level = 0;
     updateStats();
 
-    endGameObserver.broadcast();
     r.style.visibility = "hidden";
+    endGameObserver.broadcast();
 }
 
 function attack(target) {

@@ -1,8 +1,8 @@
-let battleMusic = new Audio("../audio/Battle Theme I (loop).mp3");
+let battleMusic = new Audio("../audio/Battle Theme I (loop).ogg");
 battleMusic.volume = 0.08;
 battleMusic.loop = true;
 
-let menuMusic = new Audio("../audio/Lively City.mp3");
+let menuMusic = new Audio("../audio/Lively City.ogg");
 menuMusic.volume = 0.08;
 menuMusic.loop = true;
 
