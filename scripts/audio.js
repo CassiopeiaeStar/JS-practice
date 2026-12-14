@@ -1,8 +1,8 @@
-let battleMusic = new Audio("../audio/Battle Theme I (loop).ogg");
+let battleMusic = new Audio("./audio/Battle Theme I (loop).ogg");
 battleMusic.volume = 0.08;
 battleMusic.loop = true;
 
-let menuMusic = new Audio("../audio/Lively City.ogg");
+let menuMusic = new Audio("./audio/Lively City.ogg");
 menuMusic.volume = 0.08;
 menuMusic.loop = true;
 
@@ -36,7 +36,7 @@ function menuMusicOn() {
     }
 }
 function attackSound(){
-    let attackAudio = new Audio("../audio/sword-sound-260274.mp3");
+    let attackAudio = new Audio("./audio/sword-sound-260274.mp3");
 
     attackAudio.volume = 0.3;
     attackAudio.play();

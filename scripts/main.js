@@ -15,7 +15,6 @@ let coins = 0;
 let health_potion = 1;
 
 function startLevel() {
-    console.log(level);
     if (!started) {
         start_btn.style.animation = "disapear 5s forwards";
         document.getElementById("start_logo").style.animation = "disapear 5s forwards";
