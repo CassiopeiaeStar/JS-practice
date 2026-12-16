@@ -23,7 +23,7 @@ function startLevel() {
         document.body.addEventListener("keydown", KeyPressed);
         started = true;
     }
-    
+
     if (level === 8) {
         setTimeout(function () { r.style.visibility = "visible"; }, levelChangeTimer);
         r.onclick = function () {
@@ -36,21 +36,21 @@ function startLevel() {
             document.getElementById("start_logo").style.animation = "appear 5s forwards";
             levelEnded = true;
         }
-        startObserver.broadcast({levelType: "end", difficult: difficult, levelChangeTimer: levelChangeTimer});
+        startObserver.broadcast({ levelType: "end", difficult: difficult, levelChangeTimer: levelChangeTimer });
     }
     else if (level % 4 === 0) {
         levelEnded = true;
-        startObserver.broadcast({levelType: "market", difficult: difficult, levelChangeTimer: levelChangeTimer});
+        startObserver.broadcast({ levelType: "market", difficult: difficult, levelChangeTimer: levelChangeTimer });
     }
     else {
-        startObserver.broadcast({levelType: "fight", difficult: difficult, levelChangeTimer: levelChangeTimer});
+        startObserver.broadcast({ levelType: "fight", difficult: difficult, levelChangeTimer: levelChangeTimer });
     }
 
     level += 1;
     document.body.style.animation = `background_move ${levelChangeTimer}ms linear`;
     setTimeout(function () { document.body.style.animation = null }, levelChangeTimer);
 }
-levelEnd.subscribe(function () {levelEnded = true;});
+levelEnd.subscribe(function () { levelEnded = true; });
 start_btn.addEventListener("click", startLevel);
 deathObserver.subscribe(function () { playerDeath = true; });
 
@@ -61,6 +61,21 @@ function updateStats() {
     stats.children[1].textContent = `${health_potion} heal potion`;
     stats.children[2].textContent = `${damage} damage`;
 }
+function changeStats(data) {
+    switch (data.stat) {
+        case "coins":
+            coins += data.count;
+            break;
+        case "damage":
+            damage += data.count;
+            break;
+        case "heal_potion":
+            health_potion += data.count;
+            break;
+    }
+    updateStats();
+}
+changeStatsObserver.subscribe(changeStats);
 
 function KeyPressed(event) {
     switch (event.code) {
@@ -87,23 +102,15 @@ function KeyPressed(event) {
             break;
     }
 }
-function buyStuff(stuff) {
-    debugger;
-    if (stuff.contains("heal")) {
-        if (coins >= 10) {
-            health_potion += 1;
-            coins -= 10;
-        }
+function playerClick(event) {
+    if (event.target.classList.contains("target")) {
+        attackObserver.broadcast({ damage: damage, target: event.target });
     }
-    else if (stuff.contains("increase_damage")) {
-        if (coins >= 35) {
-            damage += 3;
-            coins -= 35;
-        }
+    else if (event.target.classList.contains("product")) {
+        buyStuffObserver.broadcast({coins: coins, target: event.target});
     }
-    updateStats();
 }
-buyStuffObserver.subscribe(buyStuff);
+document.body.addEventListener("click", playerClick);
 
 function endGame() {
     start_btn.style.animation = "appear 3s forwards";
@@ -122,13 +129,3 @@ function endGame() {
     r.style.visibility = "hidden";
     endGameObserver.broadcast();
 }
-
-function attack(target) {
-    target.hp -= damage;
-    if (target.hp <= 0) {
-        coins += 3;
-        updateStats();
-    }
-}
-attackObserver.subscribe(attack);
-

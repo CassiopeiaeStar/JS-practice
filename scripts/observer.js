@@ -27,5 +27,6 @@ let attackSoundObserver = new Observer();
 let healObserver = new Observer();
 let attackObserver = new Observer();
 let targetsAttackObserver = new Observer();
+let changeStatsObserver = new Observer();
 let levelEnd = new Observer();
 let buyStuffObserver = new Observer();

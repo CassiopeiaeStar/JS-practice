@@ -47,25 +47,27 @@ function Target(x, y) {
 
     this.hp = 100;
 
-    this.takeDamage = function () {
-        attackObserver.broadcast(this);
+    this.takeDamage = function (data) {
+        if(this.hp <= 0 || data.target !== this.element){
+            return;
+        }
 
-        if (this.hp <= 0) {
+        if (this.hp - data.damage <= 0) {
             this.hp = 0;
             this.element.onclick = null;
             this.setAnimation("death");
             killTarget();
+            changeStatsObserver.broadcast({stat: "coins", count: 3});
         }
         else {
             this.setAnimation("hit");
+            this.hp -= data.damage;
         }
 
         this.health_bar.style.width = `${this.hp * 135 / 100}px`;
-    }
-    this.element.onclick = () => {
-        this.takeDamage();
         attackSoundObserver.broadcast();
-    };
+    }
+    attackObserver.subscribe((damage) => {this.takeDamage(damage)});
 
     this.remove = function () {
         this.element.remove();
