@@ -6,8 +6,8 @@ let menuMusic = new Audio("./audio/Lively City.ogg");
 menuMusic.volume = 0.08;
 menuMusic.loop = true;
 
-function battleMusicOn(arg) {
-    if (arg > 0) {
+function battleMusicOn(data) {
+    if (data.levelType === "fight") {
         setTimeout(function () {
             if (!menuMusic.paused) {
                 menuMusic.pause();
@@ -15,7 +15,7 @@ function battleMusicOn(arg) {
             }
 
             battleMusic.play();
-        }, levelChangeTimer);
+        }, data.levelChangeTimer);
     }
 }
 function menuMusicOn() {

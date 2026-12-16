@@ -120,12 +120,12 @@ function clearTargets() {
         targets.pop();
     }
 }
-function addTarget(count) {
+function addTarget(data) {
     clearTargets();
 
-    if (count > 0) {
+    if (data.levelType === "fight") {
         setTimeout(function () {
-            for (let i = 0; i < count; i += 1) {
+            for (let i = 0; i < data.difficult; i += 1) {
                 let x = i % 2 === 0 ? -100 + (Math.random() * 101 - 100) : 100 + Math.random() * 101;
                 let y = 100 + (i * 80);
 
@@ -134,7 +134,7 @@ function addTarget(count) {
                 targets.push(target);
             }
             timerAttack = setInterval(attackPlayer, 3000);
-        }, levelChangeTimer);
+        }, data.levelChangeTimer);
     }
 }
 function attackPlayer() {

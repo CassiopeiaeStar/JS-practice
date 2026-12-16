@@ -9,7 +9,7 @@ let playerDeath = false;
 let level = 1;
 const levelChangeTimer = 7000;
 
-let dificult = 3;
+let difficult = 3;
 let damage = 10;
 let coins = 0;
 let health_potion = 1;
@@ -36,14 +36,14 @@ function startLevel() {
             document.getElementById("start_logo").style.animation = "appear 5s forwards";
             levelEnded = true;
         }
-        startObserver.broadcast(-1);
+        startObserver.broadcast({levelType: "end", difficult: difficult, levelChangeTimer: levelChangeTimer});
     }
     else if (level % 4 === 0) {
         levelEnded = true;
-        startObserver.broadcast(0);
+        startObserver.broadcast({levelType: "market", difficult: difficult, levelChangeTimer: levelChangeTimer});
     }
     else {
-        startObserver.broadcast(dificult);
+        startObserver.broadcast({levelType: "fight", difficult: difficult, levelChangeTimer: levelChangeTimer});
     }
 
     level += 1;

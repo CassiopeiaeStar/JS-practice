@@ -98,7 +98,7 @@ player.health_bar.style.left = `calc(50% - 75px)`;
 player.health_bar.style.top = `calc(70% + 65px)`;
 player.setAnimation("idle");
 
-function levelChange() {
+function levelChange(data) {
     player.setAnimation("walk");
     player.health_bar.remove();
     if (!player.element.classList.contains("active")) {
@@ -108,7 +108,7 @@ function levelChange() {
     setTimeout(function () {
         player.setAnimation("idle");
         document.body.append(player.health_bar);
-    }, levelChangeTimer);
+    }, data.levelChangeTimer);
 }
 function takeDamage(damage) {
     if (player.hp > 0) {
@@ -140,6 +140,5 @@ function reset() {
 endGameObserver.subscribe(reset);
 healObserver.subscribe(function () { player.heal() });
 startObserver.subscribe(levelChange);
-marketLevelObserver.subscribe(levelChange);
 attackObserver.subscribe(function () { player.setAnimation("attack") });
 targetsAttackObserver.subscribe(takeDamage);

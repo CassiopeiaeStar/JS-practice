@@ -20,7 +20,6 @@ function Observer(){
 }
 
 let startObserver = new Observer();
-let marketLevelObserver = new Observer();
 let endGameObserver = new Observer();
 let deathObserver = new Observer();
 
