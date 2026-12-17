@@ -19,14 +19,14 @@ function Observer(){
     
 }
 
-let startObserver = new Observer();
+let startObserver = new Observer(); //levelType, difficult, levelChangeTimer
 let endGameObserver = new Observer();
 let deathObserver = new Observer();
 
 let attackSoundObserver = new Observer();
 let healObserver = new Observer();
-let attackObserver = new Observer();
+let attackObserver = new Observer(); //damage, event.target
 let targetsAttackObserver = new Observer();
-let changeStatsObserver = new Observer();
+let changeStatsObserver = new Observer(); //stat, count
 let levelEnd = new Observer();
-let buyStuffObserver = new Observer();
+let buyStuffObserver = new Observer(); //coins, event.target

@@ -22,6 +22,21 @@ function startLevel() {
         document.getElementById("stats").style.visibility = "visible";
         document.body.addEventListener("keydown", KeyPressed);
         started = true;
+
+        if(localStorage.getItem("level") !== null){
+            level = Number(localStorage.getItem("level"));
+        }
+        if(localStorage.getItem("coins") !== null){
+            coins = Number(localStorage.getItem("coins"));
+        }
+        if(localStorage.getItem("damage") !== null){
+            damage = Number(localStorage.getItem("damage"));
+        }
+        if(localStorage.getItem("heal_potion") !== null){
+            health_potion = Number(localStorage.getItem("heal_potion"));
+        }
+
+        updateStats();
     }
 
     if (level === 8) {
@@ -50,7 +65,10 @@ function startLevel() {
     document.body.style.animation = `background_move ${levelChangeTimer}ms linear`;
     setTimeout(function () { document.body.style.animation = null }, levelChangeTimer);
 }
-levelEnd.subscribe(function () { levelEnded = true; });
+levelEnd.subscribe(function () { 
+    levelEnded = true; 
+    localStorage.setItem("level", level);
+});
 start_btn.addEventListener("click", startLevel);
 deathObserver.subscribe(function () { playerDeath = true; });
 
@@ -65,14 +83,18 @@ function changeStats(data) {
     switch (data.stat) {
         case "coins":
             coins += data.count;
+            localStorage.setItem(data.stat, coins);
             break;
         case "damage":
             damage += data.count;
+            localStorage.setItem(data.stat, damage);
             break;
         case "heal_potion":
             health_potion += data.count;
+            localStorage.setItem(data.stat, health_potion);
             break;
     }
+
     updateStats();
 }
 changeStatsObserver.subscribe(changeStats);
@@ -121,9 +143,10 @@ function endGame() {
     document.body.removeEventListener("keydown", KeyPressed);
     started = false;
 
-    damage = 10;
     health_potion = 1;
     level = 0;
+    localStorage.setItem("level", 0);
+    localStorage.setItem("health_potion", 1);
     updateStats();
 
     r.style.visibility = "hidden";

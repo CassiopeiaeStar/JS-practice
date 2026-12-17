@@ -6,6 +6,8 @@ A small mini-game project created for practicing JavaScript. This is a learning 
 
 * Paint 3D
 * Painter
+* Visual Studio Code
+
 ### Music Credits
 
 [28 High Quality 16-bit RPG Music by HydroGene](https://hydrogene.itch.io/high-quality-16-bit-music)
