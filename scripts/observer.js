@@ -23,7 +23,6 @@ let startObserver = new Observer(); //levelType, difficult, levelChangeTimer
 let endGameObserver = new Observer();
 let deathObserver = new Observer();
 
-let attackSoundObserver = new Observer();
 let healObserver = new Observer();
 let attackObserver = new Observer(); //damage, event.target
 let targetsAttackObserver = new Observer();

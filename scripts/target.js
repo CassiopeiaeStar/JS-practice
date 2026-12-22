@@ -65,7 +65,6 @@ function Target(x, y) {
         }
 
         this.health_bar.style.width = `${this.hp * 135 / 100}px`;
-        attackSoundObserver.broadcast();
     }
     attackObserver.subscribe((damage) => {this.takeDamage(damage)});
 
@@ -145,7 +144,6 @@ function attackPlayer() {
     for (let i = 0; i < targets.length; i += 1) {
         targets[i].setAnimation("attack");
     }
-    attackSoundObserver.broadcast();
 }
 function killTarget() {
     let countAlive = 0;

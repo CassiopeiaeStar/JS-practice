@@ -41,6 +41,8 @@ function attackSound(){
     attackAudio.volume = 0.3;
     attackAudio.play();
 }
-attackSoundObserver.subscribe(attackSound);
+
+targetsAttackObserver.subscribe(attackSound);
+attackObserver.subscribe(attackSound);
 startObserver.subscribe(battleMusicOn);
 levelEnd.subscribe(menuMusicOn);
