@@ -120,6 +120,7 @@ function clearTargets() {
         targets[targets.length - 1].remove();
         targets.pop();
     }
+    clearInterval(timerAttack);
 }
 function addTarget(data) {
     clearTargets();

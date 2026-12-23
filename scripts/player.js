@@ -114,6 +114,8 @@ function levelChange(data) {
         player.setAnimation("idle");
         document.body.append(player.health_bar);
     }, data.levelChangeTimer);
+
+    localStorage.setItem("playerHp", (player.maxHp - player.hp));
 }
 function takeDamage(damage) {
     if (player.hp > 0) {
@@ -128,8 +130,6 @@ function takeDamage(damage) {
             player.setAnimation('hit');
         }
         player.health_bar.style.width = `${player.hp * 135 / player.maxHp}px`;
-
-        localStorage.setItem("playerHp", (player.maxHp - player.hp));
     }
 }
 function reset() {

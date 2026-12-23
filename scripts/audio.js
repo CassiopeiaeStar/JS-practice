@@ -46,3 +46,4 @@ targetsAttackObserver.subscribe(attackSound);
 attackObserver.subscribe(attackSound);
 startObserver.subscribe(battleMusicOn);
 levelEnd.subscribe(menuMusicOn);
+endGameObserver.subscribe(menuMusicOn);

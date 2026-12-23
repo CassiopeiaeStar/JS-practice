@@ -144,8 +144,8 @@ function endGame() {
     started = false;
 
     health_potion = 1;
-    level = 0;
-    localStorage.setItem("level", 0);
+    level = 1;
+    localStorage.setItem("level", 1);
     localStorage.setItem("health_potion", 1);
     updateStats();
 
